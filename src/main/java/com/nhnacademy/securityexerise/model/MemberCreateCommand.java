@@ -1,7 +1,9 @@
 package com.nhnacademy.securityexerise.model;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import lombok.Getter;
 
+@Getter
 public class MemberCreateCommand {
     private String name;
     private Integer age;

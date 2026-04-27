@@ -3,6 +3,10 @@ package com.nhnacademy.securityexerise.controller;
 import com.nhnacademy.securityexerise.model.ClassType;
 import com.nhnacademy.securityexerise.model.Member;
 import com.nhnacademy.securityexerise.model.MemberCreateCommand;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -10,13 +14,29 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 public class MemberController {
+    final List<Member> members = new ArrayList<>();
+
+    {
+        members.add(new Member("신건영", 20, ClassType.A));
+        members.add(new Member("김철수", 30, ClassType.B));
+        members.add(new Member("이영희", 25, ClassType.C));
+    }
+
     @GetMapping("/me")
     public Member getMember() {
         return new Member("lee junseo", 26, ClassType.A);
     }
 
     @PostMapping("/members")
-    public void getMember(@RequestBody MemberCreateCommand memberCreateCommand){
-        System.out.println(memberCreateCommand);
+    public ResponseEntity addMember(@RequestBody  MemberCreateCommand memberCreateCommand){
+        // TODO
+        Member member = new Member(memberCreateCommand.getName(), memberCreateCommand.getAge(), memberCreateCommand.getClazz());
+        members.add(member);
+        return ResponseEntity.status(HttpStatus.CREATED).body(member);
+    }
+
+    @GetMapping("/members")
+    public List<Member> getMembers(){
+        return members;
     }
 }
