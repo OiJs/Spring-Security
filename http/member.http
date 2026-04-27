@@ -1,8 +1,12 @@
 ### 멤버조회
 GET localhost:8080/me
 
+### 멤버조회 (Csv 반환)
+GET localhost:8080/me
+Accept: text/csv
 
-### 멤버생성
+
+### 멤버생성 (JSON)
 POST localhost:8080/members
 Content-Type: application/json
 
@@ -11,3 +15,19 @@ Content-Type: application/json
   "age" : 26,
   "class" : "c"
 }
+
+### 멤버생성 (XML)
+POST localhost:8080/members
+Content-Type: application/xml
+
+<MemberCreateCommand>
+    <name>이준서</name>
+    <age>26</age>
+    <class>c</class>
+</MemberCreateCommand>
+
+
+### 멤버조회
+GET localhost:8080/members?page=2&size=500
+
+
