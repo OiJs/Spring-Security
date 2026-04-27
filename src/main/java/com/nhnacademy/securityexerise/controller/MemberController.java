@@ -4,10 +4,12 @@ import com.nhnacademy.securityexerise.model.ClassType;
 import com.nhnacademy.securityexerise.model.Member;
 import com.nhnacademy.securityexerise.model.MemberCreateCommand;
 import com.nhnacademy.securityexerise.model.Requester;
+import com.nhnacademy.securityexerise.service.SendService;
+import com.nhnacademy.securityexerise.service.TelegramSenderService;
 import java.util.ArrayList;
 import java.util.List;
+import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
-import org.springframework.data.web.PageableDefault;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -16,7 +18,9 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
+@RequiredArgsConstructor
 public class MemberController {
+    private final SendService sendService;
     final List<Member> members = new ArrayList<>();
 
     {
@@ -42,6 +46,7 @@ public class MemberController {
     public List<Member> getMembers(Pageable pageable){
         System.out.println(pageable.getPageNumber());
         System.out.println(pageable.getPageSize());
+        sendService.send("멤버 조회");
         return members;
     }
 }

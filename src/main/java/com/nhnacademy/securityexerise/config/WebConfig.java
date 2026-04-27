@@ -38,7 +38,7 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addArgumentResolvers(List<HandlerMethodArgumentResolver> resolvers) {
         resolvers.add(new RequesterResolver(localeResolver()));
-        resolvers.add(new PageableHandlerMethodArgumentResolver());
+        resolvers.add(new PageableArgumentResolver());
     }
 
     @Bean

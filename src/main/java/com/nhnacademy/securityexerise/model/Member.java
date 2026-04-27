@@ -15,4 +15,5 @@ public class Member {
     @JsonSerialize(using = ToStringSerializer.class)
     @JsonProperty("class")
     private ClassType clazz;
+
 }
