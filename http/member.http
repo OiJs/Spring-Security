@@ -1,0 +1,13 @@
+### 멤버조회
+GET localhost:8080/me
+
+
+### 멤버생성
+POST localhost:8080/members
+Content-Type: application/json
+
+{
+  "name" : "이준서",
+  "age" : 26,
+  "class" : "c"
+}
