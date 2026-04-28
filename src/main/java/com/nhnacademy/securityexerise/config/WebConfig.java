@@ -14,10 +14,6 @@ import org.springframework.web.servlet.i18n.AcceptHeaderLocaleResolver;
 
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
-    @Override
-    public void configureMessageConverters(List<HttpMessageConverter<?>> converters) {
-        System.out.println(converters);
-    }
 
     @Override
     public void extendMessageConverters(List<HttpMessageConverter<?>> converters) {
@@ -25,7 +21,7 @@ public class WebConfig implements WebMvcConfigurer {
 //        converters.removeIf(converter ->
 //                converter instanceof JacksonJsonHttpMessageConverter
 //        );
-        converters.add(0, new CsvHttpMessageConverter());
+//        converters.add(0, new CsvHttpMessageConverter());
         //TODO removeIf 없이는 어떻게 지우나?
         System.out.println(converters);
     }

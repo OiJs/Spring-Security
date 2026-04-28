@@ -16,6 +16,21 @@ Content-Type: application/json
   "class" : "c"
 }
 
+### 멤버생성 (JSON)
+POST localhost:8080/members
+Content-Type: application/json
+
+{
+  "id" : "member3",
+  "name" : "멤버3",
+  "age" : 26,
+  "class" : "c",
+  "role" : "member",
+  "password": "1234"
+}
+
+
+
 ### 멤버생성 (XML)
 POST localhost:8080/members
 Content-Type: application/xml
@@ -27,8 +42,26 @@ Content-Type: application/xml
 </MemberCreateCommand>
 
 
-### 멤버조회
-GET localhost:8080/members?page=2&size=500
+### 전체 멤버 조회
+GET localhost:8080/members
+
+### 특정 멤버 조회
+GET localhost:8080/members/member1
+
+### 멤버 삭제
+DELETE localhost:8080/members/member1
+
+### 멤버 수정
+PUT localhost:8080/members/member2
+Content-Type: application/json
+
+{
+  "name" : "멤버2(수정)",
+  "age" : 26,
+  "class" : "c",
+  "role" : "member",
+  "password": "1234"
+}
 
 
 

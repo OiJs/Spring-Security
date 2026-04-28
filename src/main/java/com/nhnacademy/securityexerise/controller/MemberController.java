@@ -3,7 +3,9 @@ package com.nhnacademy.securityexerise.controller;
 import com.nhnacademy.securityexerise.model.ClassType;
 import com.nhnacademy.securityexerise.model.Member;
 import com.nhnacademy.securityexerise.model.MemberCreateCommand;
+import com.nhnacademy.securityexerise.model.MemberUpdateCommand;
 import com.nhnacademy.securityexerise.model.Requester;
+import com.nhnacademy.securityexerise.service.MemberService;
 import com.nhnacademy.securityexerise.service.SendService;
 import com.nhnacademy.securityexerise.service.TelegramSenderService;
 import java.util.ArrayList;
@@ -12,8 +14,11 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -21,32 +26,37 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class MemberController {
     private final SendService sendService;
-    final List<Member> members = new ArrayList<>();
-
-    {
-        members.add(new Member("신건영", 20, ClassType.A));
-        members.add(new Member("김철수", 30, ClassType.B));
-        members.add(new Member("이영희", 25, ClassType.C));
-    }
-
-    @GetMapping("/me")
-    public Member getMember(Requester requester) {
-        return new Member("lee junseo", 26, ClassType.A);
-    }
+    private final MemberService memberService;
 
     @PostMapping("/members")
-    public ResponseEntity addMember(@RequestBody  MemberCreateCommand memberCreateCommand){
+    public ResponseEntity addMember(@RequestBody  MemberCreateCommand memberCreateCommand) {
         // TODO
-        Member member = new Member(memberCreateCommand.getName(), memberCreateCommand.getAge(), memberCreateCommand.getClazz());
-        members.add(member);
-        return ResponseEntity.status(HttpStatus.CREATED).body(member);
+        memberService.createMember(memberCreateCommand);
+        return ResponseEntity.status(HttpStatus.CREATED).build();
+    }
+
+
+    @GetMapping("/members/{id}")
+    public ResponseEntity<Member> getMember(@PathVariable String id) {
+        return ResponseEntity.ok(memberService.getMember(id));
     }
 
     @GetMapping("/members")
-    public List<Member> getMembers(Pageable pageable){
-        System.out.println(pageable.getPageNumber());
-        System.out.println(pageable.getPageSize());
-        sendService.send("멤버 조회");
-        return members;
+    public ResponseEntity<List<Member>> getAllMembers() {
+        return ResponseEntity.ok(memberService.getAllMembers());
+    }
+
+    @PutMapping("/members/{id}")
+    public ResponseEntity<Void> updateMember(@PathVariable String id,
+                                       @RequestBody MemberUpdateCommand memberUpdateCommand) {
+
+        memberService.updateMember(id, memberUpdateCommand);
+        return ResponseEntity.ok().build();
+    }
+
+    @DeleteMapping("/members/{id}")
+    public ResponseEntity<Void> deleteMember(@PathVariable String id) {
+        memberService.deleteMember(id);
+        return ResponseEntity.noContent().build();
     }
 }
