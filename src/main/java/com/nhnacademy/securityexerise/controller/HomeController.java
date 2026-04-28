@@ -1,21 +1,18 @@
 package com.nhnacademy.securityexerise.controller;
 
-import static com.nhnacademy.securityexerise.controller.LoginController.LOGIN_USER;
-
-import com.nhnacademy.securityexerise.model.Member;
-import jakarta.servlet.http.HttpSession;
-import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.servlet.ModelAndView;
 
-//@Controller
+@Controller
 public class HomeController {
-    @GetMapping("/me")
-    public ResponseEntity<Member> getMe(HttpSession session){
-        Member member = (Member) session.getAttribute(LOGIN_USER);
-        if (member == null){
-            return ResponseEntity.status(401).build();
-        }
-        return ResponseEntity.ok(member);
+
+    @GetMapping("/")
+    public ModelAndView home(@AuthenticationPrincipal UserDetails userDetails){
+        ModelAndView home = new ModelAndView("home");
+        home.addObject("loginName", userDetails.getUsername());
+        return home;
     }
 }
