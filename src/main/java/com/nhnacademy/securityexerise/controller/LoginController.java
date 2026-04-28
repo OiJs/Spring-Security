@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.servlet.ModelAndView;
 
-@Controller
-@RequestMapping("/login")
+//@Controller
+//@RequestMapping("/login")
 public class LoginController {
     private final MemberService memberService;
     public static final String LOGIN_USER = "LOGIN_USER";

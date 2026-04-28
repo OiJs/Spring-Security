@@ -31,15 +31,6 @@ public class MemberController {
     private final SendService sendService;
     private final MemberService memberService;
 
-    @GetMapping("/me")
-    public ResponseEntity<Member> getMe(HttpSession session){
-        Member member = (Member) session.getAttribute(LOGIN_USER);
-        if (member == null){
-            return ResponseEntity.status(401).build();
-        }
-        return ResponseEntity.ok(member);
-    }
-
     @PostMapping("/members")
     public ResponseEntity addMember(@RequestBody  MemberCreateCommand memberCreateCommand) {
         // TODO
