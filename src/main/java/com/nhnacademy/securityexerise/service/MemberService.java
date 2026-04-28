@@ -1,7 +1,7 @@
 package com.nhnacademy.securityexerise.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.nhnacademy.securityexerise.model.MemberLoginRequest;
 import com.nhnacademy.securityexerise.model.Member;
 import com.nhnacademy.securityexerise.model.MemberCreateCommand;
 import com.nhnacademy.securityexerise.model.MemberEntity;
@@ -105,5 +105,21 @@ public class MemberService {
         command.updateEntity(entity);
 
         redisTemplate.opsForHash().put(HASH_NAME, id, entity);
+    }
+
+    public Member login(MemberLoginRequest request) {
+        Object member = redisTemplate.opsForHash().get(HASH_NAME, request.getId());
+
+        if (Objects.isNull(member)) {
+            throw new NoSuchElementException("존재하지 않는 id입니다.");
+        }
+
+        MemberEntity entity = redisMapper.convertValue(member, MemberEntity.class);
+
+        if (!entity.getPassword().equals(request.getPassword())) {
+            throw new RuntimeException("비밀번호가 일치하지 않습니다");
+        }
+
+        return new Member(entity);
     }
 }

@@ -1,5 +1,7 @@
 package com.nhnacademy.securityexerise.controller;
 
+import static com.nhnacademy.securityexerise.controller.LoginController.LOGIN_USER;
+
 import com.nhnacademy.securityexerise.model.ClassType;
 import com.nhnacademy.securityexerise.model.Member;
 import com.nhnacademy.securityexerise.model.MemberCreateCommand;
@@ -8,6 +10,7 @@ import com.nhnacademy.securityexerise.model.Requester;
 import com.nhnacademy.securityexerise.service.MemberService;
 import com.nhnacademy.securityexerise.service.SendService;
 import com.nhnacademy.securityexerise.service.TelegramSenderService;
+import jakarta.servlet.http.HttpSession;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -27,6 +30,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class MemberController {
     private final SendService sendService;
     private final MemberService memberService;
+
+    @GetMapping("/me")
+    public ResponseEntity<Member> getMe(HttpSession session){
+        Member member = (Member) session.getAttribute(LOGIN_USER);
+        if (member == null){
+            return ResponseEntity.status(401).build();
+        }
+        return ResponseEntity.ok(member);
+    }
 
     @PostMapping("/members")
     public ResponseEntity addMember(@RequestBody  MemberCreateCommand memberCreateCommand) {
