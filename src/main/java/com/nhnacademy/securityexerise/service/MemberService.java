@@ -82,7 +82,7 @@ public class MemberService {
                     try {
                         MemberEntity entity = redisMapper.convertValue(obj, MemberEntity.class);
                         return new Member(entity.getId(), entity.getName(), entity.getAge(),
-                                entity.getClazz(), entity.getRole(), entity.getPassword());
+                                entity.getClazz(), entity.getRole());
                     } catch (Exception e) {
                         return null;
                     }

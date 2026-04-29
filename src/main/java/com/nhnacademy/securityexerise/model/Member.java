@@ -19,7 +19,6 @@ public class Member {
     @JsonProperty("class")
     private ClassType clazz;
     private Role role;
-    private String password;
 
     public Member (MemberEntity entity) {
                 this.id = entity.getId();
@@ -27,6 +26,5 @@ public class Member {
                 this.age = entity.getAge();
                 this. clazz = entity.getClazz();
                 this.role = entity.getRole();
-                this.password = entity.getPassword();
     }
 }

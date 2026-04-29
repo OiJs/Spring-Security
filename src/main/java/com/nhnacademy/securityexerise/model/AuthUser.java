@@ -2,17 +2,14 @@ package com.nhnacademy.securityexerise.model;
 
 import java.util.Arrays;
 import java.util.Collection;
+import lombok.RequiredArgsConstructor;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
+@RequiredArgsConstructor
 public class AuthUser implements UserDetails {
     private final MemberEntity memberEntity;
-
-    public AuthUser(MemberEntity memberEntity) {
-        //TODO
-        this.memberEntity = memberEntity;
-    }
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {
