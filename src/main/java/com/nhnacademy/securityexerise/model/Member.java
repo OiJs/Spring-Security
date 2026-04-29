@@ -11,20 +11,16 @@ import tools.jackson.databind.ser.std.ToStringSerializer;
 @AllArgsConstructor
 @NoArgsConstructor
 public class Member {
-    private String id;
     private String name;
     @JsonSerialize(using = ToStringSerializer.class)
     private int age;
     @JsonSerialize(using = ToStringSerializer.class)
     @JsonProperty("class")
     private ClassType clazz;
-    private Role role;
 
     public Member (MemberEntity entity) {
-                this.id = entity.getId();
                 this.name = entity.getName();
                 this.age = entity.getAge();
                 this. clazz = entity.getClazz();
-                this.role = entity.getRole();
     }
 }

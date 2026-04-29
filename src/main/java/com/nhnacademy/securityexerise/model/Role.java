@@ -4,7 +4,7 @@ import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonValue;
 
 public enum Role {
-    ADMIN, MEMBER;
+    ADMIN, MEMBER, GOOGLE;
 
     @JsonCreator
     public static Role fromString(String str) {

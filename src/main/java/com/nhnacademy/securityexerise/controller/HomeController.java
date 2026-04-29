@@ -12,7 +12,13 @@ public class HomeController {
     @GetMapping("/")
     public ModelAndView home(@AuthenticationPrincipal UserDetails userDetails){
         ModelAndView home = new ModelAndView("home");
-        home.addObject("loginName", userDetails.getUsername());
+        if(userDetails != null) {
+            home.addObject("loginName", userDetails.getUsername());return home;
+        }else{
+            home.addObject("loginName", "google user");
+        }
+
         return home;
     }
+
 }

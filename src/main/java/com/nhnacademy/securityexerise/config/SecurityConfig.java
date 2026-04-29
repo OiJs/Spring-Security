@@ -41,11 +41,14 @@ public class SecurityConfig {
 
 
         );
-        http.securityContext(context -> context.securityContextRepository(redisSecurityContextRepository));
+//        http.securityContext(context -> context.securityContextRepository(redisSecurityContextRepository));
 
         http.exceptionHandling(httpSecurityExceptionHandlingConfigurer ->
                 httpSecurityExceptionHandlingConfigurer.accessDeniedPage("/403"));
 
+        http.oauth2Login(oauth2 -> oauth2
+                .loginPage("/auth/login") // OAuth2 로그인도 같은 로그인 페이지 사용
+                .defaultSuccessUrl("/")); // OAuth2 로그인 성공 후 리디렉션
         return http.build();
     }
 }

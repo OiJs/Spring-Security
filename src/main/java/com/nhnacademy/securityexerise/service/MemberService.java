@@ -81,8 +81,8 @@ public class MemberService {
                 .map(obj -> {
                     try {
                         MemberEntity entity = redisMapper.convertValue(obj, MemberEntity.class);
-                        return new Member(entity.getId(), entity.getName(), entity.getAge(),
-                                entity.getClazz(), entity.getRole());
+                        return new Member(entity.getName(), entity.getAge(),
+                                entity.getClazz());
                     } catch (Exception e) {
                         return null;
                     }
