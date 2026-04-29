@@ -21,10 +21,10 @@ POST localhost:8080/members
 Content-Type: application/json
 
 {
-  "id" : "member3",
-  "name" : "멤버3",
-  "age" : 26,
-  "class" : "c",
+  "id" : "member4",
+  "name" : "멤버4",
+  "age" : 22,
+  "class" : "b",
   "role" : "member",
   "password": "1234"
 }
@@ -46,7 +46,7 @@ Content-Type: application/xml
 GET localhost:8080/members
 
 ### 특정 멤버 조회
-GET localhost:8080/members/member1
+GET localhost:8080/members/member4
 
 ### 멤버 삭제
 DELETE localhost:8080/members/member1

@@ -10,18 +10,19 @@ import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.Objects;
 import java.util.stream.Collectors;
+import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class MemberService {
 
-    @Autowired
-    RedisTemplate<String, Object> redisTemplate;
-
-    @Autowired
-    ObjectMapper redisMapper;
+    private final RedisTemplate<String, Object> redisTemplate;
+    private final ObjectMapper redisMapper;
+    private final PasswordEncoder passwordEncoder;
 
     private String HASH_NAME = "Member";
     
@@ -36,14 +37,11 @@ public class MemberService {
         if (Boolean.TRUE.equals(isExists)) {
             throw new IllegalStateException("이미 존재하는 아이디입니다: " + memberCreateCommand.getId());
         }
-        MemberEntity entity = new MemberEntity(memberCreateCommand.getId(),
-                memberCreateCommand.getName(),
-                memberCreateCommand.getAge(),
-                memberCreateCommand.getClazz(),
-                memberCreateCommand.getRole(),
-                memberCreateCommand.getPassword());
+        String encodedPassword = passwordEncoder.encode(memberCreateCommand.getPassword());
 
-        redisTemplate.opsForHash().put(HASH_NAME, entity.getId(), entity);
+        MemberEntity member = new MemberEntity(memberCreateCommand, encodedPassword);
+
+        redisTemplate.opsForHash().put(HASH_NAME, member.getId(), member);
 
     //2개 차이?
 //    Map<String, String> memberMap = new HashMap<>();
@@ -68,6 +66,13 @@ public class MemberService {
             return new Member(entity);
 
     }
+
+    public MemberEntity getMemberEntity(String id) {
+        Object member = redisTemplate.opsForHash().get(HASH_NAME, id);
+
+        return redisMapper.convertValue(member, MemberEntity.class);
+    }
+
 
     public List<Member> getAllMembers() {
         List<Object> values = redisTemplate.opsForHash().values(HASH_NAME);
