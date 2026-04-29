@@ -1,9 +1,11 @@
 package com.nhnacademy.securityexerise.config;
 
 
+import com.nhnacademy.securityexerise.auth.RedisSecurityContextRepository;
 import com.nhnacademy.securityexerise.handler.CustomAuthenticationFailureHandler;
 import com.nhnacademy.securityexerise.handler.CustomAuthenticationSuccessHandler;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -16,6 +18,7 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
     private final CustomAuthenticationFailureHandler failureHandler;
     private final CustomAuthenticationSuccessHandler successHandler;
+    private final RedisSecurityContextRepository redisSecurityContextRepository;
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -38,6 +41,8 @@ public class SecurityConfig {
 
 
         );
+        http.securityContext(context -> context.securityContextRepository(redisSecurityContextRepository));
+
         http.exceptionHandling(httpSecurityExceptionHandlingConfigurer ->
                 httpSecurityExceptionHandlingConfigurer.accessDeniedPage("/403"));
 

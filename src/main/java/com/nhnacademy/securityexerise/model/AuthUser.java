@@ -1,5 +1,6 @@
 package com.nhnacademy.securityexerise.model;
 
+import java.io.Serializable;
 import java.util.Arrays;
 import java.util.Collection;
 import lombok.RequiredArgsConstructor;
@@ -8,7 +9,7 @@ import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 @RequiredArgsConstructor
-public class AuthUser implements UserDetails {
+public class AuthUser implements UserDetails, Serializable {
     private final MemberEntity memberEntity;
 
     @Override
