@@ -62,5 +62,7 @@ public class WebConfig implements WebMvcConfigurer {
         registry.addViewController("/admin/**").setViewName("admin");
         registry.addViewController("/private-project/**").setViewName("private-project");
         registry.addViewController("/public-project/**").setViewName("public-project");
+        registry.addViewController("/auth/login").setViewName("/auth/login");
+        registry.addViewController("/403").setViewName("/error/403");
     }
 }

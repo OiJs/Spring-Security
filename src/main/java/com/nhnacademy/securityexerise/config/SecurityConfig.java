@@ -4,7 +4,6 @@ package com.nhnacademy.securityexerise.config;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
-import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
 import org.springframework.security.web.SecurityFilterChain;
@@ -19,12 +18,20 @@ public class SecurityConfig {
                         .requestMatchers("/private-project/**").hasAnyAuthority("ROLE_ADMIN", "ROLE_MEMBER")
                         .requestMatchers("/public-project/**").permitAll()
                         .requestMatchers(HttpMethod.POST, "/members").permitAll()
+                        .requestMatchers("/auth/login/**").permitAll()
                         .anyRequest().authenticated()
         );
-        // csrf diable
         http.csrf(AbstractHttpConfigurer::disable);
-        // UsernamePasswordAuthenticationFilter가 활성화
-        http.formLogin(Customizer.withDefaults());
+        http.formLogin((formLogin) ->
+                formLogin.loginPage("/auth/login")
+                        .usernameParameter("id")
+                        .passwordParameter("pwd")
+                        .loginProcessingUrl("/auth/login/process")
+
+        );
+        http.exceptionHandling(httpSecurityExceptionHandlingConfigurer ->
+                httpSecurityExceptionHandlingConfigurer.accessDeniedPage("/403"));
+
         return http.build();
     }
 }

@@ -21,11 +21,11 @@ POST localhost:8080/members
 Content-Type: application/json
 
 {
-  "id" : "member4",
-  "name" : "멤버4",
+  "id" : "admin",
+  "name" : "어드민",
   "age" : 22,
   "class" : "b",
-  "role" : "member",
+  "role" : "admin",
   "password": "1234"
 }
 
